@@ -234,74 +234,62 @@ a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
 .prod.flip .prod-txt{text-align:right}
 
 /* =========================================================
-   데스크탑 전용 레이아웃 (960px 이상)
-   풀폭 배경 + 콘텐츠 900px 가운데 정렬
+   데스크탑 전용 레이아웃 B안 (960px 이상)
+   애플 스타일: 가운데 히어로 + 제품별 풀폭 컬러 띠 (좌우 교차)
    ========================================================= */
 @media (min-width:960px){
   body{background:#fff}
   .col{max-width:none;box-shadow:none}
-  .top{padding:0 max(24px,calc((100% - 900px)/2))}
+  .top{padding:0 max(24px,calc((100% - 1100px)/2))}
 
-  /* 히어로: 글 왼쪽 / 이미지 오른쪽 */
+  /* 히어로: 홈페이지 메인 슬라이드 2번(PC, 글자 없는 버전)을 풀폭 배경으로 */
   .hero{
-    display:flex;align-items:center;gap:40px;
-    padding:64px max(24px,calc((100% - 900px)/2)) 0;
-    background:
-      linear-gradient(180deg,rgba(220,232,250,0) 60%,#DCE8FA 100%),
-      linear-gradient(90deg,#C9E3F9 0%,#D9E7F9 50%,#F3E4EE 100%);
+    display:flex;align-items:center;
+    min-height:clamp(520px,44vw,700px);
+    padding:64px max(24px,calc((100% - 1100px)/2)) 0;
+    background:#CFE4FA url(image/hero-pc.jpg) 15% bottom/cover no-repeat;
   }
-  .hero::before{height:120px}
-  .hero-txt{position:relative;order:1;flex:1;padding:0 0 64px}
-  .hero h1{font-size:46px;line-height:1.12;white-space:nowrap}
-  .hero p{max-width:400px;font-size:18px;margin-top:16px}
-  .hero .kv{
-    order:2;width:420px;flex:none;
-    -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 14%,#000 86%,transparent 100%),linear-gradient(180deg,transparent 0,#000 16%,#000 88%,transparent 100%);
-    -webkit-mask-composite:source-in;
-    mask-image:linear-gradient(90deg,transparent 0,#000 14%,#000 86%,transparent 100%),linear-gradient(180deg,transparent 0,#000 16%,#000 88%,transparent 100%);
-    mask-composite:intersect;
-  }
+  .hero::before{height:150px}
+  .hero .kv{display:none}
+  .hero-txt{position:relative;padding:0;max-width:520px}
+  .hero h1{font-size:clamp(38px,3.4vw,48px);line-height:1.1;letter-spacing:-.03em;white-space:nowrap}
+  .hero p{max-width:380px;font-size:18px;margin-top:18px}
 
-  /* 제품 3개: 한 줄에 나란히 */
-  .prods{
-    grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:auto;gap:20px;
-    padding:104px max(24px,calc((100% - 900px)/2));
-    /* 히어로 하단 하늘색 → 구매 영역 상단 연보라로 이어짐 */
-    background:linear-gradient(180deg,#DCE8FA 0%,#E9EAFB 55%,#F3EEFC 100%);
+  /* 제품: 풀폭 컬러 띠, 이미지·글 좌우 교차 */
+  .prods{grid-auto-rows:auto}
+  .prod,.prod.flip,.prods .prod.flip{
+    grid-template-columns:1fr 1fr;column-gap:64px;align-items:center;
+    min-height:560px;padding:80px max(24px,calc((100% - 900px)/2));
   }
-  /* 제품 영역 구분: 반투명 흰 가로 띠 (화면 전체 폭) */
-  .prods{position:relative}
-  .prods::before{
-    content:"";position:absolute;z-index:0;pointer-events:none;
-    top:40px;bottom:40px;left:0;right:0;
-    background:rgba(255,255,255,.6);
-    -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
-    border-top:1px solid rgba(255,255,255,.9);border-bottom:1px solid rgba(255,255,255,.9);
-    box-shadow:0 16px 40px rgba(75,46,131,.06);
-  }
-  .prods .prod{z-index:1}
-  .prod,.prod.flip{
-    display:flex;flex-direction:column;align-items:center;text-align:center;
-    min-height:0;padding:36px 24px 32px;border-radius:24px;
-    border:1px solid rgba(255,255,255,.8);box-shadow:0 12px 32px rgba(75,46,131,.08);
-  }
-  .prod .prod-img,.prod.flip .prod-img{order:0;margin-bottom:24px}
-  .prod .prod-txt,.prod.flip .prod-txt{order:1;text-align:center}
   .prod:active{transform:none}
-  .prod::before,.prod.flip::before,
-  .prod:nth-child(1)::before,.prod:nth-child(3)::before{
-    left:50%;right:auto;top:152px;transform:translate(-50%,-50%);
-  }
-  .prod::after,.prod.flip::after{left:50%;right:auto;top:152px;animation-name:ripple-d}
-  .shine img{height:190px}
+  .prod .prod-txt{order:1;text-align:left}
+  .prod .prod-img{order:2}
+  .prod.flip .prod-txt{order:2;text-align:left}
+  .prod.flip .prod-img{order:1}
+  .prod-no{font-size:18px;margin-bottom:16px}
+  .prod h2{font-size:48px;line-height:1.08;letter-spacing:-.03em}
+  .prod-desc{font-size:20px;margin-top:18px}
+  .prod-cta{font-size:18px;padding:13px 22px 13px 26px;margin-top:32px}
+  .shine img{height:340px}
   .prod:nth-child(3) .shine{left:0}
-  .prod h2{font-size:22px}
-  .prod h2 b{text-wrap:balance}
-  .prod-desc{font-size:16px}
-  .prods .prod.flip{grid-template-columns:none}
+  /* 03 장생천: 아래쪽에 도라지꽃 들판 */
+  .prod:nth-child(3){
+    background:
+      linear-gradient(180deg,var(--jsc-bg) 0%,var(--jsc-bg) 70%,rgba(252,231,237,.6) 82%,rgba(252,231,237,0) 95%),
+      url(image/field-pc.jpg) center bottom/cover no-repeat;
+  }
+  /* 원·물결: 이미지 칸 가운데 */
+  .prod::before,.prod::after{width:440px;height:440px}
+  .prod::before,.prod:nth-child(1)::before,.prod:nth-child(3)::before,.prod::after{
+    left:calc(50% + 232px);right:auto;top:50%;transform:translate(-50%,-50%);
+  }
+  .prod.flip::before,.prod.flip::after{left:calc(50% - 232px);right:auto}
+  .prod::after,.prod.flip::after{animation-name:ripple-d}
 
-  /* 구매: 공룡 삼총사 → 제목 → 버튼 2개 나란히 (B안과 동일) */
+  /* 구매 */
+  /* 배경은 모바일과 같은 파스텔 그라데이션 (연보라 → 연노랑 → 연핑크) */
   .buy{padding:72px max(24px,calc((100% - 900px)/2)) 100px;display:flex;flex-direction:column;align-items:center}
+  /* 공룡 삼총사를 제목 위로 */
   .buy .trio{order:-1;position:static;transform:none;height:140px;margin:0 0 24px}
   .buy h2,.stores{width:100%}
   .buy h2{font-size:44px}
@@ -317,7 +305,7 @@ a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
   /* 푸터 */
   .foot{padding:28px max(24px,calc((100% - 900px)/2)) 32px}
 }
-@keyframes ripple-d{0%{transform:translate(-50%,-50%) scale(1);opacity:.9}100%{transform:translate(-50%,-50%) scale(1.45);opacity:0}}
+@keyframes ripple-d{0%{transform:translate(-50%,-50%) scale(1);opacity:.9}100%{transform:translate(-50%,-50%) scale(1.35);opacity:0}}
 
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
