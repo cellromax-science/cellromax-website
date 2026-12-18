@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<!-- /cellrokids (슬래시 없는 주소)로 접속해도 상대 경로가 이 폴더 기준으로 풀리도록 고정 -->
+<base href="/cellrokids/">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CellroKids | Sản phẩm cho bé yêu</title>
+<meta name="description" content="Si rô Almighty Kids, thạch Almighty Kids Jjayo và si rô Jangsaengcheon Kids của Cellromax. Sản xuất tại Hàn Quốc.">
+<meta property="og:title" content="CellroKids | Sản phẩm cho bé yêu">
+<meta property="og:description" content="Chạm vào sản phẩm để xem chi tiết và mua tại cửa hàng chính hãng.">
+<meta property="og:url" content="https://www.cellromax.kr/cellrokids">
+<meta property="og:image" content="https://www.cellromax.kr/cellrokids/image/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#4B2E83">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  /* 브랜드 */
+  --brand:#4B2E83;
+  --brand-2:#6240A6;
+  --yellow:#FFE36E;
+  --ink:#2E2A3A;
+  --sub:#5E586C;
+  --paper:#FFFFFF;
+  --desk:#F3F0F8;
+  /* 제품별 */
+  --syrup-bg:#ECE6F7;  --syrup-pt:#4B2E83;
+  --jjayo-bg:#FFF3C2;  --jjayo-pt:#6240A6;
+  --jsc-bg:#FCE7ED;    --jsc-pt:#D4567E;
+  /* 구매처 */
+  --mall:#4B2E83;
+  --facebook:#1877F2;
+  /* 홈페이지 메인 슬라이드 문구색 */
+  --kv-navy:#0E2F52;
+  --kv-blue:#0063D9;
+  --kv-sub:#3B5675;
+  --col:560px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  font-family:"Pretendard Variable",Pretendard,-apple-system,"system-ui",Roboto,"Helvetica Neue","Segoe UI","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
+  color:var(--ink);background:var(--desk);line-height:1.35;
+  -webkit-font-smoothing:antialiased;
+}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.pcbr{}
+.mbr{display:none}
+
+/* 모바일 기준 컬럼: 데스크탑에서는 가운데 고정 */
+.qr-root{min-height:100vh}
+.col{max-width:var(--col);margin:0 auto;background:var(--paper);min-height:100vh;overflow:hidden;position:relative}
+
+/* 헤더: 히어로 이미지 위에 투명하게 얹음 */
+.top{
+  position:absolute;top:0;left:0;right:0;z-index:20;
+  display:flex;align-items:center;justify-content:space-between;
+  height:64px;padding:0 24px;
+  background:rgba(255,255,255,.55);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  border-bottom:1px solid rgba(255,255,255,.6);
+}
+.top img{height:26px;width:auto}
+/* 언어 선택: 다국어 준비 전까지 숨김 (I18N에 언어가 2개 이상 채워지면 자동 표시) */
+.lang{display:flex;gap:2px;padding:3px;border-radius:99px;background:#F1EEF7}
+.lang[hidden]{display:none}
+.lang button{
+  font:inherit;font-size:13px;font-weight:700;letter-spacing:.02em;
+  border:0;background:none;color:var(--sub);
+  padding:6px 10px;border-radius:99px;cursor:pointer;
+}
+.lang button[aria-pressed="true"]{background:#fff;color:var(--brand);box-shadow:0 1px 3px rgba(46,42,58,.12)}
+
+/* 히어로 */
+/* 홈페이지(cellrokids.vn) 메인 슬라이드 2번 이미지 + HTML 문구 */
+.hero{position:relative;overflow:hidden;background:#CFE6FD}
+.hero .kv{width:100%;animation:kv-zoom 14s ease-in-out infinite alternate;transform-origin:50% 80%}
+/* 이미지 상단 블러: 위쪽은 흐리고 아래로 갈수록 선명하게 */
+.hero::before{
+  content:"";position:absolute;left:0;right:0;top:0;height:170px;z-index:1;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,0));
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  -webkit-mask-image:linear-gradient(180deg,#000 35%,transparent 100%);
+  mask-image:linear-gradient(180deg,#000 35%,transparent 100%);
+}
+.hero-txt{position:absolute;left:0;right:0;top:0;z-index:2;padding:94px 24px 0}
+.hero h1{
+  font-size:clamp(28px,8vw,40px);font-weight:800;line-height:1.12;letter-spacing:-.025em;color:var(--kv-navy);
+}
+.hero h1 em{
+  font-style:normal;color:var(--kv-blue);
+  background:linear-gradient(90deg,#0063D9 0%,#0A8FD6 55%,#12A89A 100%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+}
+.hero p{margin-top:10px;max-width:310px;font-size:15px;font-weight:500;line-height:1.38;color:var(--kv-sub)}
+
+/* 제품 밴드 */
+/* 3개 제품 띠 높이 통일: 가장 긴 띠에 맞춤 */
+.prods{display:grid;grid-auto-rows:1fr;position:relative;z-index:2}
+.prod{
+  position:relative;display:grid;grid-template-columns:1fr 42%;align-items:center;
+  column-gap:14px;
+  min-height:300px;padding:38px 18px 38px 24px;
+  background:var(--bg);overflow:hidden;
+  transition:transform .25s ease;
+}
+.prod:active{transform:scale(.985)}
+.prod.flip{grid-template-columns:42% 1fr;padding:38px 24px 38px 18px}
+.prod.flip .prod-txt{order:2}
+.prod.flip .prod-img{order:1}
+/* 배경 큰 원 */
+.prod::before{
+  content:"";position:absolute;width:256px;height:256px;border-radius:50%;
+  right:-70px;top:50%;transform:translateY(-50%);
+  background:rgba(255,255,255,.55);
+}
+.prod.flip::before{right:auto;left:-70px}
+.prod:nth-child(1)::before,.prod:nth-child(3)::before{right:-65px}
+/* 원 효과: 원 가장자리에서 물결 링이 퍼짐 */
+.prod::after{
+  content:"";position:absolute;width:256px;height:256px;border-radius:50%;
+  right:-65px;top:50%;transform:translateY(-50%);
+  border:3px solid #fff;
+  animation:ripple 3.2s ease-out infinite;pointer-events:none;
+}
+.prod.flip::after{right:auto;left:-70px}
+.prod:nth-child(2)::after{animation-delay:-1.1s}
+.prod:nth-child(3)::after{animation-delay:-2.2s}
+.prod-txt{position:relative;z-index:1}
+.prod-no{
+  display:block;font-size:15px;font-weight:800;color:var(--pt);letter-spacing:.04em;margin-bottom:10px;
+}
+.prod h2{font-size:25px;font-weight:800;line-height:1.14;letter-spacing:-.02em}
+.prod h2 b{display:block;font-weight:800;color:var(--pt)}
+.prod-desc{margin-top:10px;font-size:15px;font-weight:500;color:var(--sub);line-height:1.42;text-wrap:balance}
+.prod-cta{
+  display:inline-flex;align-items:center;gap:10px;margin-top:20px;
+  font-size:16px;font-weight:700;color:#fff;background:var(--pt);
+  padding:8px 16px 8px 18px;border-radius:99px;
+}
+/* 오른쪽 화살표 (CSS) */
+.arr{position:relative;width:14px;height:2px;background:currentColor;border-radius:2px;animation:nudge-x 1.8s ease-in-out infinite}
+.arr::after{
+  content:"";position:absolute;right:0;top:50%;width:7px;height:7px;
+  border-right:2px solid currentColor;border-top:2px solid currentColor;
+  transform:translateY(-50%) rotate(45deg);
+}
+.prod-img{position:relative;z-index:1;display:flex;justify-content:center}
+/* 제품 이미지 */
+/* 세 제품 모두 같은 높이로 맞춰 크기감 통일 */
+.shine{position:relative;display:block;flex:none}
+.shine img{height:clamp(140px,43vw,250px);width:auto;max-width:none;filter:drop-shadow(0 14px 18px rgba(46,42,58,.16))}
+.prod:nth-child(3) .shine{left:-10px}
+
+
+/* 구매 */
+.buy{
+  position:relative;overflow:hidden;padding:52px 24px 152px;
+  background:linear-gradient(180deg,#F3EEFC 0%,#FFF6D6 55%,#FDE8EE 100%);
+}
+/* 홈페이지 3D 공룡 삼총사: 구매 버튼 아래에서 배웅 */
+.buy .trio{position:absolute;left:50%;bottom:20px;height:103px;width:auto;max-width:none;transform:translateX(-50%);pointer-events:none}
+.buy h2{font-size:min(25px,5.7vw);white-space:nowrap;text-align:center;font-weight:800;line-height:1.18;letter-spacing:-.02em}
+.buy h2 em{font-style:normal;color:var(--brand)}
+.stores{display:flex;flex-direction:column;gap:10px;margin-top:20px}
+.store{
+  display:flex;align-items:center;gap:12px;
+  padding:12px 18px 12px 14px;border-radius:16px;color:#fff;
+  transition:transform .2s ease,filter .2s ease;
+}
+.store:active{transform:scale(.98)}
+.store.mall{background:var(--mall)}
+.store.fb{background:var(--facebook)}
+/* 페이스북 표시: 흰 글자 f (CSS) */
+.fbic{flex:none;width:36px;height:36px;border-radius:10px;background:rgba(255,255,255,.18);
+  display:flex;align-items:center;justify-content:center;
+  font:800 26px/36px "Helvetica Neue",Arial,sans-serif;color:#fff;font-style:normal;padding-top:3px}
+/* 스토어 표시: 쇼핑백 모양 (CSS) */
+.bag{
+  flex:none;width:36px;height:36px;border-radius:10px;background:rgba(255,255,255,.18);
+  position:relative;
+}
+.bag::before{
+  content:"";position:absolute;left:50%;top:13px;width:16px;height:14px;
+  transform:translateX(-50%);border-radius:3px 3px 5px 5px;background:#fff;
+}
+.bag::after{
+  content:"";position:absolute;left:50%;top:8px;width:8px;height:7px;
+  transform:translateX(-50%);border:2px solid #fff;border-bottom:0;border-radius:6px 6px 0 0;
+}
+.store-txt{flex:1;min-width:0}
+.store-txt small{display:block;line-height:1.2;font-size:12px;font-weight:600;opacity:.8}
+.store-txt strong{display:block;line-height:1.15;font-size:17px;font-weight:800;letter-spacing:-.01em;margin-top:0}
+.store .arr{width:16px}
+
+/* 푸터 */
+.foot{padding:20px 24px 24px;background:#F7F5FA;color:var(--sub)}
+.foot img{height:20px;width:auto;opacity:.9}
+.foot p{font-size:13px;line-height:1.45;margin-top:4px}
+.foot p:first-of-type{margin-top:10px}
+
+/* 모션 */
+@keyframes ripple{0%{transform:translateY(-50%) scale(1);opacity:.9}100%{transform:translateY(-50%) scale(1.45);opacity:0}}
+@keyframes kv-zoom{from{transform:scale(1)}to{transform:scale(1.05)}}
+@keyframes nudge-x{0%,100%{transform:translateX(0)}50%{transform:translateX(4px)}}
+/* 데스크탑 */
+@media (hover:hover){
+  .prod .shine{transition:transform .35s ease}
+  .prod:hover .shine{transform:translateY(-4px) scale(1.03)}
+  .store:hover{filter:brightness(1.08)}
+}
+@media (min-width:600px){
+  .col{box-shadow:0 0 0 1px rgba(75,46,131,.06),0 30px 80px rgba(46,42,58,.10)}
+}
+/* 아주 좁은 폰 */
+@media (max-width:360px){
+  .prod{grid-template-columns:1fr 38%}
+  .prod.flip{grid-template-columns:38% 1fr}
+  .prod h2{font-size:22px}
+}
+@media (max-width:768px){
+  .pcbr{display:none}
+  .mbr{display:inline}
+}
+/* 02 짜요: 제품명 3줄 유지를 위해 글 영역을 넓힘 */
+.prods .prod.flip{grid-template-columns:35% 1fr}
+.nw{white-space:nowrap}
+/* 02 짜요: 글자 오른쪽 정렬 */
+.prod.flip .prod-txt{text-align:right}
+
+/* =========================================================
+   데스크탑 전용 레이아웃 (960px 이상)
+   풀폭 배경 + 콘텐츠 900px 가운데 정렬
+   ========================================================= */
+@media (min-width:960px){
+  body{background:#fff}
+  .col{max-width:none;box-shadow:none}
+  .top{padding:0 max(24px,calc((100% - 900px)/2))}
+
+  /* 히어로: 글 왼쪽 / 이미지 오른쪽 */
+  .hero{
+    display:flex;align-items:center;gap:40px;
+    padding:64px max(24px,calc((100% - 900px)/2)) 0;
+    background:
+      linear-gradient(180deg,rgba(220,232,250,0) 60%,#DCE8FA 100%),
+      linear-gradient(90deg,#C9E3F9 0%,#D9E7F9 50%,#F3E4EE 100%);
+  }
+  .hero::before{height:120px}
+  .hero-txt{position:relative;order:1;flex:1;padding:0 0 64px}
+  .hero h1{font-size:46px;line-height:1.12;white-space:nowrap}
+  .hero p{max-width:400px;font-size:18px;margin-top:16px}
+  .hero .kv{
+    order:2;width:420px;flex:none;
+    -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 14%,#000 86%,transparent 100%),linear-gradient(180deg,transparent 0,#000 16%,#000 88%,transparent 100%);
+    -webkit-mask-composite:source-in;
+    mask-image:linear-gradient(90deg,transparent 0,#000 14%,#000 86%,transparent 100%),linear-gradient(180deg,transparent 0,#000 16%,#000 88%,transparent 100%);
+    mask-composite:intersect;
+  }
+
+  /* 제품 3개: 한 줄에 나란히 */
+  .prods{
+    grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:auto;gap:20px;
+    padding:104px max(24px,calc((100% - 900px)/2));
+    /* 히어로 하단 하늘색 → 구매 영역 상단 연보라로 이어짐 */
+    background:linear-gradient(180deg,#DCE8FA 0%,#E9EAFB 55%,#F3EEFC 100%);
+  }
+  /* 제품 영역 구분: 반투명 흰 가로 띠 (화면 전체 폭) */
+  .prods{position:relative}
+  .prods::before{
+    content:"";position:absolute;z-index:0;pointer-events:none;
+    top:40px;bottom:40px;left:0;right:0;
+    background:rgba(255,255,255,.6);
+    -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+    border-top:1px solid rgba(255,255,255,.9);border-bottom:1px solid rgba(255,255,255,.9);
+    box-shadow:0 16px 40px rgba(75,46,131,.06);
+  }
+  .prods .prod{z-index:1}
+  .prod,.prod.flip{
+    display:flex;flex-direction:column;align-items:center;text-align:center;
+    min-height:0;padding:36px 24px 32px;border-radius:24px;
+    border:1px solid rgba(255,255,255,.8);box-shadow:0 12px 32px rgba(75,46,131,.08);
+  }
+  .prod .prod-img,.prod.flip .prod-img{order:0;margin-bottom:24px}
+  .prod .prod-txt,.prod.flip .prod-txt{order:1;text-align:center}
+  .prod:active{transform:none}
+  .prod::before,.prod.flip::before,
+  .prod:nth-child(1)::before,.prod:nth-child(3)::before{
+    left:50%;right:auto;top:152px;transform:translate(-50%,-50%);
+  }
+  .prod::after,.prod.flip::after{left:50%;right:auto;top:152px;animation-name:ripple-d}
+  .shine img{height:190px}
+  .prod:nth-child(3) .shine{left:0}
+  .prod h2{font-size:22px}
+  .prod h2 b{text-wrap:balance}
+  .prod-desc{font-size:16px}
+  .prods .prod.flip{grid-template-columns:none}
+
+  /* 구매: 공룡 삼총사 → 제목 → 버튼 2개 나란히 (B안과 동일) */
+  .buy{padding:72px max(24px,calc((100% - 900px)/2)) 100px;display:flex;flex-direction:column;align-items:center}
+  .buy .trio{order:-1;position:static;transform:none;height:140px;margin:0 0 24px}
+  .buy h2,.stores{width:100%}
+  .buy h2{font-size:44px}
+  .stores{flex-direction:row;gap:16px;max-width:760px;margin:36px auto 0}
+  .store{flex:1;padding:18px 22px 18px 18px}
+  .store-txt small{font-size:14px}
+  .store-txt strong{font-size:21px}
+  .bag,.fbic{width:44px;height:44px}
+  .bag::before{top:17px;width:18px;height:16px}
+  .bag::after{top:10px;width:9px;height:8px}
+  .fbic{font-size:30px;line-height:44px}
+
+  /* 푸터 */
+  .foot{padding:28px max(24px,calc((100% - 900px)/2)) 32px}
+}
+@keyframes ripple-d{0%{transform:translate(-50%,-50%) scale(1);opacity:.9}100%{transform:translate(-50%,-50%) scale(1.45);opacity:0}}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<div class="qr-root">
+<div class="col">
+
+  <header class="top">
+    <a href="./" aria-label="CellroKids"><img src="image/cellrokids-logo.webp" width="600" height="132" alt="CellroKids" loading="eager"></a>
+    <nav class="lang" aria-label="Ngôn ngữ" hidden>
+      <button type="button" data-lang="vi">VI</button>
+      <button type="button" data-lang="en">EN</button>
+      <button type="button" data-lang="ko">KO</button>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <img class="kv" src="image/hero-products.jpg" width="780" height="961" alt="Khủng long CellroKids cùng ba sản phẩm cho bé trong phòng thí nghiệm" loading="eager" fetchpriority="high">
+    <div class="hero-txt">
+      <h1 data-i18n="hero.title">Từng bước nhỏ cho<br><em>tuổi thơ khỏe mạnh</em></h1>
+      <p data-i18n="hero.sub">Khám phá các sản phẩm chăm sóc sức khỏe dành cho bé từ CellroKids.</p>
+    </div>
+  </section>
+
+  <main class="prods">
+
+    <a class="prod" data-page="syrupstick" href="syrupstick/261027_page_almightykidssyrup_shopee_vn.html" style="--bg:var(--syrup-bg);--pt:var(--syrup-pt)">
+      <div class="prod-txt">
+        <span class="prod-no">01</span>
+        <h2 data-i18n="p1.name">Si rô Cellromax<b>Almighty Kids</b></h2>
+        <p class="prod-desc" data-i18n="p1.desc">Gói 10&nbsp;ml tiện dùng mỗi ngày</p>
+        <span class="prod-cta"><span data-i18n="cta.detail">Xem chi tiết</span><i class="arr" aria-hidden="true"></i></span>
+      </div>
+      <div class="prod-img"><span class="shine"><img src="image/p-syrupstick.webp" width="457" height="561" alt="Hộp và gói si rô Cellromax Almighty Kids" loading="eager"></span></div>
+    </a>
+
+    <a class="prod flip" data-page="jjayo" href="jjayo/261116_page_almightykidsjjayo_shopee_vn.html" style="--bg:var(--jjayo-bg);--pt:var(--jjayo-pt)">
+      <div class="prod-txt">
+        <span class="prod-no">02</span>
+        <h2 data-i18n="p2.name"><span class="nw">Thạch Cellromax</span><b>Almighty Kids Jjayo</b></h2>
+        <p class="prod-desc" data-i18n="p2.desc">Gói thạch 20&nbsp;g bé tự bóp ăn</p>
+        <span class="prod-cta"><span data-i18n="cta.detail">Xem chi tiết</span><i class="arr" aria-hidden="true"></i></span>
+      </div>
+      <div class="prod-img"><span class="shine"><img src="image/p-jjayo.webp" width="420" height="495" alt="Hộp và gói thạch Cellromax Almighty Kids Jjayo" loading="lazy"></span></div>
+    </a>
+
+    <a class="prod" data-page="jangsaengcheon" href="jangsaengcheon/261123_page_jangsaengcheon_shopee.html" style="--bg:var(--jsc-bg);--pt:var(--jsc-pt)">
+      <div class="prod-txt">
+        <span class="prod-no">03</span>
+        <h2 data-i18n="p3.name">Cellromax<b>Jangsaengcheon Kids Syrup</b></h2>
+        <p class="prod-desc" data-i18n="p3.desc">Cát cánh 10 năm tuổi, chiết xuất trong một gói</p>
+        <span class="prod-cta"><span data-i18n="cta.detail">Xem chi tiết</span><i class="arr" aria-hidden="true"></i></span>
+      </div>
+      <div class="prod-img"><span class="shine"><img src="image/p-jangsaengcheon.webp" width="560" height="686" alt="Hộp và gói si rô Cellromax Jangsaengcheon Kids" loading="lazy"></span></div>
+    </a>
+
+  </main>
+
+  <section class="buy" id="buy">
+    <h2 data-i18n="buy.title">Mua tại <em>cửa hàng chính hãng</em></h2>
+    <div class="stores">
+      <a class="store mall" data-link="mall" href="https://cellrokids.vn/" target="_blank" rel="noopener">
+        <i class="bag" aria-hidden="true"></i>
+        <span class="store-txt"><small data-i18n="buy.mall">Cửa hàng chính hãng</small><strong>cellrokids.vn</strong></span>
+        <i class="arr" aria-hidden="true"></i>
+      </a>
+      <a class="store fb" data-link="facebook" href="https://www.facebook.com/profile.php?id=61596647684515" target="_blank" rel="noopener">
+        <i class="fbic" aria-hidden="true">f</i>
+        <span class="store-txt"><small data-i18n="buy.fb">Theo dõi CellroKids trên</small><strong>Facebook</strong></span>
+        <i class="arr" aria-hidden="true"></i>
+      </a>
+    </div>
+    <img class="trio" src="image/dino-trio.webp" width="611" height="360" alt="" aria-hidden="true" loading="lazy">
+  </section>
+
+  <footer class="foot">
+    <img src="image/cellrokids-logo.webp" width="600" height="132" alt="CellroKids" loading="lazy">
+    <p data-i18n="foot.notice">Sản phẩm này không phải là thuốc và không có tác dụng phòng ngừa, chữa bệnh.</p>
+    <p>© Cellromax</p>
+  </footer>
+
+</div>
+</div>
+
+<script>
+/* =========================================================
+   설정: 링크·주소는 여기서만 바꾸면 됩니다
+   ========================================================= */
+/* 구매 링크 (확정되면 입력) */
+var LINKS = {
+  mall:     'https://cellrokids.vn/',                                   /* 셀로키즈 베트남 공식몰 */
+  facebook: 'https://www.facebook.com/profile.php?id=61596647684515'    /* Cellrokids Việt Nam 페이스북 */
+};
+
+/* 제품별 상세페이지: 언어판이 생기면 en / ko 경로만 추가 */
+var PAGES = {
+  syrupstick:     { vi: 'syrupstick/261027_page_almightykidssyrup_shopee_vn.html' },
+  jjayo:          { vi: 'jjayo/261116_page_almightykidsjjayo_shopee_vn.html' },
+  jangsaengcheon: { vi: 'jangsaengcheon/261123_page_jangsaengcheon_shopee.html' }
+};
+
+/* 문구: vi는 HTML에 적힌 값이 기본. en / ko는 번역이 준비되면 같은 키로 채우기
+   (키가 비어 있으면 그 언어는 선택지에 나타나지 않음) */
+var I18N = {
+  vi: {},
+  en: {
+    /* 'hero.title': 'Made for your little one,<br>made in Korea', ... */
+  },
+  ko: {
+    /* 'hero.title': '우리 아이를 위한<br>한국에서 만든 제품', ... */
+  }
+};
+var DEFAULT_LANG = 'vi';
+
+/* =========================================================
+   이하 동작 코드 (수정 불필요)
+   ========================================================= */
+(function(){
+  var langs = Object.keys(I18N).filter(function(k){ return k === DEFAULT_LANG || Object.keys(I18N[k]).length; });
+  var vi = {};
+  document.querySelectorAll('[data-i18n]').forEach(function(el){ vi[el.getAttribute('data-i18n')] = el.innerHTML; });
+
+  function store(k, v){ try{ if(v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); }catch(e){ return null; } }
+  function pick(){
+    var q = (location.search.match(/[?&]lang=([a-z]{2})/) || [])[1];
+    var l = q || store('ck_lang') || DEFAULT_LANG;
+    return langs.indexOf(l) > -1 ? l : DEFAULT_LANG;
+  }
+  function apply(l){
+    var dict = l === DEFAULT_LANG ? vi : I18N[l];
+    document.documentElement.lang = l;
+    document.querySelectorAll('[data-i18n]').forEach(function(el){
+      var k = el.getAttribute('data-i18n');
+      el.innerHTML = dict[k] || vi[k];
+    });
+    document.querySelectorAll('[data-page]').forEach(function(a){
+      var p = PAGES[a.getAttribute('data-page')];
+      if(p) a.href = p[l] || p[DEFAULT_LANG];
+    });
+    document.querySelectorAll('.lang button').forEach(function(b){
+      b.setAttribute('aria-pressed', b.getAttribute('data-lang') === l ? 'true' : 'false');
+    });
+    store('ck_lang', l);
+  }
+
+  /* 구매 링크 연결 */
+  document.querySelectorAll('[data-link]').forEach(function(a){
+    var u = LINKS[a.getAttribute('data-link')];
+    if(u){ a.href = u; } else { a.removeAttribute('target'); }
+  });
+
+  /* 언어 버튼: 준비된 언어가 2개 이상일 때만 표시 */
+  var nav = document.querySelector('.lang');
+  if(langs.length > 1){
+    nav.hidden = false;
+    nav.querySelectorAll('button').forEach(function(b){
+      if(langs.indexOf(b.getAttribute('data-lang')) < 0){ b.remove(); return; }
+      b.addEventListener('click', function(){ apply(b.getAttribute('data-lang')); });
+    });
+  }
+  apply(pick());
+})();
+
+/* 고해상도 대응: 1920 초과 시 전체 비율 확대 (최대 1.25배), 1920 이하는 원본 그대로 */
+(function(){
+  var root = document.querySelector('.qr-root');
+  if(!root) return;
+  var BASE = 1920, MAX = 1.25;
+  function fit(){
+    var w = window.innerWidth;
+    var scale = Math.min(w / BASE, MAX);
+    root.style.zoom = (scale > 1) ? scale : '';
+  }
+  fit();
+  window.addEventListener('resize', fit);
+})();
+</script>
+</body>
+</html>

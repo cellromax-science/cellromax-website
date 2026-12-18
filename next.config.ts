@@ -82,6 +82,10 @@ const nextConfig: NextConfig = {
         source: '/bookuni',
         destination: '/bookuni/index.html',
       },
+      {
+        source: '/cellrokids',
+        destination: '/cellrokids/index.html',
+      },
     ];
   },
   async redirects() {
