@@ -270,8 +270,8 @@ export default async function IrPage({ searchParams }: IrPageProps) {
       <div className="container-site">
         <AnimatedSection>
           <div className="text-center mb-12">
-            <h1 className="text-heading text-primary">{t("title")}</h1>
-            <div className="divider-gold mx-auto mt-4 mb-4" />
+            <h1 className="sr-only">{t("title")}</h1>
+            <div className="divider-gold mx-auto mb-4" />
             <p className="text-lead text-gray-600">{t("subtitle")}</p>
           </div>
         </AnimatedSection>
