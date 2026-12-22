@@ -1286,3 +1286,115 @@ hr {
   font-weight: 600;
   color: var(--color-primary);
 }
+
+/* ==========================================================================
+   리치 텍스트 본문 (.rich-content)
+   관리자 에디터(RichTextEditor)와 공개 상세 페이지(뉴스룸·공지)가 함께 쓰는
+   본문 타이포그래피. 전역 리셋이 제목·목록·문단 여백을 모두 지우므로
+   여기서 다시 정의한다. 두 곳이 같은 클래스를 써야 작성 화면과 게시 화면이
+   똑같이 보인다.
+
+   문단 규칙: Enter = 줄바꿈(문단 간 여백 없음), 빈 줄 = 한 줄 높이의 여백.
+   ========================================================================== */
+
+.rich-content {
+  color: var(--color-gray-700);
+  font-size: 1rem;
+  line-height: 1.75;
+  overflow-wrap: break-word;
+}
+
+.rich-content p {
+  margin: 0;
+  line-height: inherit;
+}
+
+/* 빈 문단(<p></p>)은 높이가 0이 되어 사라지므로 한 줄 높이를 확보한다 */
+.rich-content p:empty::before {
+  content: "\00a0";
+}
+
+.rich-content h2,
+.rich-content h3,
+.rich-content h4 {
+  color: var(--color-primary);
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: normal;
+}
+
+.rich-content h2 {
+  font-size: 1.5rem;
+  margin: 1.5em 0 0.6em;
+}
+
+.rich-content h3 {
+  font-size: 1.25rem;
+  margin: 1.4em 0 0.5em;
+}
+
+.rich-content h4 {
+  font-size: 1.1rem;
+  margin: 1.2em 0 0.4em;
+}
+
+.rich-content > :first-child {
+  margin-top: 0;
+}
+
+.rich-content > :last-child {
+  margin-bottom: 0;
+}
+
+.rich-content ul,
+.rich-content ol {
+  margin: 0.5em 0;
+  padding-left: 1.5rem;
+}
+
+.rich-content ul {
+  list-style: disc;
+}
+
+.rich-content ol {
+  list-style: decimal;
+}
+
+.rich-content li {
+  margin: 0.2em 0;
+}
+
+.rich-content a {
+  color: #2563eb;
+  text-decoration: underline;
+}
+
+.rich-content strong {
+  font-weight: 700;
+}
+
+.rich-content blockquote {
+  margin: 1em 0;
+  padding-left: 1rem;
+  border-left: 4px solid rgba(10, 22, 40, 0.3);
+  font-style: italic;
+}
+
+.rich-content hr {
+  margin: 1.5em 0;
+}
+
+/* 본문 이미지: 문단 안에 인라인으로 들어가므로 문단 정렬(좌/가운데/우)을 따른다 */
+.rich-content img {
+  display: inline-block;
+  max-width: 100%;
+  height: auto;
+  margin: 0.5em 0;
+  vertical-align: bottom;
+}
+
+/* 에디터에서 선택된 이미지 표시 */
+.rich-content img.ProseMirror-selectednode {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}

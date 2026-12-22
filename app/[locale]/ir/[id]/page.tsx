@@ -86,7 +86,7 @@ function ContentRenderer({ content }: { content: string }) {
   if (isHtml) {
     return (
       <div
-        className="prose prose-gray max-w-none prose-headings:text-primary prose-p:text-gray-700 prose-p:leading-relaxed prose-a:text-blue-600 prose-a:underline prose-blockquote:border-l-4 prose-blockquote:border-primary/30 prose-blockquote:pl-4 prose-blockquote:italic"
+        className="rich-content"
         dangerouslySetInnerHTML={{ __html: content }}
       />
     );
